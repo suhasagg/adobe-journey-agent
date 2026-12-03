@@ -1444,38 +1444,86 @@ The deepest design principle is that the LLM sits **inside** the system, not abo
 policy, consent, state transitions, transactions, durability and recovery constrain probabilistic
 reasoning so the overall platform can be operated as an enterprise distributed system.
 
-## Google Ads engineering — detailed visual reference gallery
+## Google Ads engineering — repository-specific visual design gallery
 
-Eight conceptual diagrams describe proposed Google Ads extensions. Existing project capabilities remain as documented; proposed graphs, connectors and cloud services are not claims of implementation, benchmark results or affiliation.
+Advertising journey planning and governance. Existing typed DAG planner and eight specialist capabilities with a separate write approval boundary; proposed Google Ads adaptation focuses on journey design and measurement. These ten diagrams describe independent conceptual proposals; they do not claim live Google integration, production deployment, measured results or affiliation.
 
-### End-to-end reference architecture
+### 01. Journey intent routing
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+![adobe-journey-agent: Journey intent routing](docs/graphics/google-ads/01-system-architecture.svg)
 
-### Typed advertising knowledge graph
+**Concept and architecture.** Select relevant specialist capabilities rather than giving every agent unrestricted execution.
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Conversational goal; Inventory; Analysis; Design; Simulation; Guardrails.
 
-### Bounded multi-agent reasoning
+### 02. Typed journey DAG
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+![adobe-journey-agent: Typed journey DAG](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-### Data ingestion and freshness
+**Concept and architecture.** Compile a bounded DAG, validate permitted actions, and reject unresolved fields.
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Entry event; Audience condition; Search touchpoint; Video touchpoint; Wait condition; Conversion terminal.
 
-### Security and human approval
+### 03. Plan and execute lifecycle
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+![adobe-journey-agent: Plan and execute lifecycle](docs/graphics/google-ads/03-agent-workflow.svg)
 
-### Retrieval, reasoning and SLO plan
+**Concept and architecture.** Explicit workflow state makes transitions auditable and resumable; no Google publishing connector is implemented.
 
-![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Recall authorized memory; Build typed plan; Execute capabilities; Approval if required; Synthesize.
 
-### Advertising decision walkthrough
+### 04. Four-layer memory context
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+![adobe-journey-agent: Four-layer memory context](docs/graphics/google-ads/04-data-pipeline.svg)
 
-### Google Cloud deployment blueprint
+**Concept and architecture.** Retrieve only memory relevant to the account and purpose; remembered facts do not grant permissions.
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**How to read it.** Compare separate criteria; cells are not measurements. Components: Working state; Episodic decisions; Semantic facts; Procedural constraints; Scope filtering; Evidence provenance.
+
+### 05. Journey simulation design
+
+![adobe-journey-agent: Journey simulation design](docs/graphics/google-ads/05-governance.svg)
+
+**Concept and architecture.** Simulation and policy checks prepare a proposal, not causal proof or real media activation.
+
+**How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Proposed journey; Synthetic event paths; Constraint analysis; Reviewed simulation.
+
+### 06. Google journey metadata mapping
+
+![adobe-journey-agent: Google journey metadata mapping](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** Google and Adobe resource schemas are not interchangeable; preserve explicit source contracts.
+
+**How to read it.** Sources are separated from mapping and analysis outputs. Components: Ads campaign metadata; GA4 event definitions; Authorized CRM metadata; Typed mapping; Journey plan; Evidence store.
+
+### 07. Channel policy gate
+
+![adobe-journey-agent: Channel policy gate](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** Deterministic checks own authorization; the LLM cannot override denial.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Candidate action; Purpose and channel check; Frequency restriction; Risk decision; Approve or refuse.
+
+### 08. Publish separation
+
+![adobe-journey-agent: Publish separation](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Existing AJO publication boundary is distinct from a future Google adapter; no live ad execution here.
+
+**How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Reviewed plan; Read-only recommendation; Proposed write action; Independent approval / manual handoff.
+
+### 09. Journey redesign example
+
+![adobe-journey-agent: Journey redesign example](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** Synthetic scenario illustrates design assistance; does not claim actual conversion improvement.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Conversion goal; Find missing event; Propose alternate path; Simulate coverage; Review evidence.
+
+### 10. Planner evaluation
+
+![adobe-journey-agent: Planner evaluation](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Use typed synthetic fixtures and replay to verify planning correctness.
+
+**How to read it.** Compare separate criteria; cells are not measurements. Components: DAG validity; Missing field refusal; Memory scope; Policy checks; Approval binding; Evidence grounding.

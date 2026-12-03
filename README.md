@@ -1594,3 +1594,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Gate on schema, authorization and transition correctness rather than model confidence or actual Ads results.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta business-message journey planning.** Reuse api.py, graph.py, planner.py, models.py, agents/, security/ and memory/. Add Meta business channel metadata and typed message-touchpoint vocabulary; AJO publication remains separate.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Business journey intent dispatch
+
+![adobe-journey-agent: Business journey intent dispatch](docs/graphics/meta-facebook/01-business-journey-intent-dispatch.svg)
+
+**Concept and step-by-step workflow:** Authenticate and recall context, classify task and compile bounded specialist plan for message-entry, support or commerce journey design.
+
+**Diagram reading guide:** Journey goal → Inventory; Journey goal → Analysis; Journey goal → Design; Journey goal → Simulation; Journey goal → Guardrails. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing planner and capability routing; add Meta-specific registry entries for read/draft tasks.
+
+**Expected outputs, failure handling and validation:** No route from Meta request to AJO Publish Agent; unsupported intent denied.
+
+### 02. Click-to-message typed DAG
+
+![adobe-journey-agent: Click-to-message typed DAG](docs/graphics/meta-facebook/02-click-to-message-typed-dag.svg)
+
+**Concept and step-by-step workflow:** Model a possible business journey from authorized referral metadata through message, catalog/support branch and handoff; validate graph constraints.
+
+**Diagram reading guide:** Ad referral → Message entry; Message entry → Catalog inquiry; Message entry → Support request; Catalog inquiry → Human handoff; Support request → Human handoff; Human handoff → Outcome record. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend typed DAG contracts with business channel and referral reference. Keep actual channel send outside current plan executor.
+
+**Expected outputs, failure handling and validation:** No actual user journey inferred; reject missing/unsupported event definitions.
+
+### 03. Journey planning state machine
+
+![adobe-journey-agent: Journey planning state machine](docs/graphics/meta-facebook/03-journey-planning-state-machine.svg)
+
+**Concept and step-by-step workflow:** Persist legal state transitions, execute only allowed read capabilities, evaluate and request approval for draft where required.
+
+**Diagram reading guide:** Recall scoped memory → Compile plan → Execute reads → Review proposal → Synthesize. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse graph.py control plane and existing checkpoint/approval pattern; add distinct Meta adapter and effect tags.
+
+**Expected outputs, failure handling and validation:** Retries bounded; no unapproved send or AJO action.
+
+### 04. Channel policy gate
+
+![adobe-journey-agent: Channel policy gate](docs/graphics/meta-facebook/04-channel-policy-gate.svg)
+
+**Concept and step-by-step workflow:** Validate explicit channel, purpose, applicable messaging policy and recipient evidence before any proposed action.
+
+**Diagram reading guide:** Proposed touchpoint → Account ownership → Applicable permission → Messaging policy → Allow draft or refuse. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse security/ and Guardrails capability; add current provider-policy rules separately after verification.
+
+**Expected outputs, failure handling and validation:** Missing permission denies; not a claim of compliance certification.
+
+### 05. Synthetic journey alternatives
+
+![adobe-journey-agent: Synthetic journey alternatives](docs/graphics/meta-facebook/05-synthetic-journey-alternatives.svg)
+
+**Concept and step-by-step workflow:** Simulate synthetic event paths and compare branch coverage, response assumptions and policy rejection; no live messaging.
+
+**Diagram reading guide:** Business journey design → Catalog branch; Business journey design → Support branch; Business journey design → Handoff branch; Catalog branch → Coverage review; Support branch → Coverage review; Handoff branch → Coverage review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse Simulation and Optimization agents; integrate synthetic simulator only through typed contract.
+
+**Expected outputs, failure handling and validation:** Modeled outcomes not causal; inspect unvisited branches and missing inputs.
+
+### 06. Meta metadata mapping
+
+![adobe-journey-agent: Meta metadata mapping](docs/graphics/meta-facebook/06-meta-metadata-mapping.svg)
+
+**Concept and step-by-step workflow:** Normalize permitted campaign and business event identifiers; map explicit account/channel keys, stage inventory with source provenance.
+
+**Diagram reading guide:** Ad referral metadata → Channel account mapping → Approved business events → Typed journey inventory → Evidence review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add read-only adapter beside ajo/; validate fields rather than presume Meta has AJO-style journey resources.
+
+**Expected outputs, failure handling and validation:** Unknown referral stays unknown; no identity joins or inferred attribution.
+
+### 07. Publish separation and handoff
+
+![adobe-journey-agent: Publish separation and handoff](docs/graphics/meta-facebook/07-publish-separation-and-handoff.svg)
+
+**Concept and step-by-step workflow:** Separate recommendation from any proposed message send; bind draft to account, recipient and exact content, require review before future implementation.
+
+**Diagram reading guide:** Reviewed design → Read-only recommendation; Reviewed design → Draft action; Draft action → Independent reviewer and manual handoff. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing HITL pattern but keep Meta writes disabled and AJO adapter isolated.
+
+**Expected outputs, failure handling and validation:** Changed payload needs new review; no automatic outreach.
+
+### 08. Journey agent verification
+
+![adobe-journey-agent: Journey agent verification](docs/graphics/meta-facebook/08-journey-agent-verification.svg)
+
+**Concept and step-by-step workflow:** Test planner and specialists with synthetic business-message journey definitions and mock metadata reads.
+
+**Diagram reading guide:** Independent dimensions: Typed DAG validity; Scope checks; Memory provenance; Policy refusal; Approval binding; Synthetic coverage. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing tests without altering Adobe adapters; validate authorization independently of LLM response.
+
+**Expected outputs, failure handling and validation:** No measured conversion lift or deployed Meta journey engine.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).

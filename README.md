@@ -1448,6 +1448,12 @@ reasoning so the overall platform can be operated as an enterprise distributed s
 
 Advertising journey planning and governance. Existing typed DAG planner and eight specialist capabilities with a separate write approval boundary; proposed Google Ads adaptation focuses on journey design and measurement. These ten diagrams describe independent conceptual proposals; they do not claim live Google integration, production deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse api.py, graph.py, planner.py, models.py, agents/, security/ and memory/. Add read-only Google Ads/GA4 adapters beside ajo/ and a distinct typed journey vocabulary. Keep the existing AJO publish capability separate from any future Google change proposal.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Journey intent routing
 
 ![adobe-journey-agent: Journey intent routing](docs/graphics/google-ads/01-system-architecture.svg)
@@ -1455,6 +1461,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 **Concept and architecture.** Select relevant specialist capabilities rather than giving every agent unrestricted execution.
 
 **How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Conversational goal; Inventory; Analysis; Design; Simulation; Guardrails.
+
+**Step-by-step workflow:** Authenticate account scope, recall relevant context, classify intent across inventory, analysis, design, simulation and guardrails, compile bounded capability plan.
+
+**How to adapt the current repository:** Reuse planner.py and graph.py capability dispatch; map Google-facing capability names to separately registered read-only adapters.
+
+**Outputs, failure handling and validation:** Test unsupported intent, ambiguous goal and role denial; never route Google request into AJO publication.
 
 ### 02. Typed journey DAG
 
@@ -1464,6 +1476,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 
 **How to read it.** Nodes are domain components and arrows identify proposed dependencies or associations. Components: Entry event; Audience condition; Search touchpoint; Video touchpoint; Wait condition; Conversion terminal.
 
+**Step-by-step workflow:** Build typed entry event, audience condition, touchpoint branches, wait and conversion terminal; validate DAG connectivity and permitted predicates before review.
+
+**How to adapt the current repository:** Reuse models.py and planner.py DAG contract; add Google-specific metadata/event resource references rather than assume AJO journey APIs exist on Google Ads.
+
+**Outputs, failure handling and validation:** Reject cycles, unsupported nodes and missing event definitions; no real delivery action.
+
 ### 03. Plan and execute lifecycle
 
 ![adobe-journey-agent: Plan and execute lifecycle](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -1471,6 +1489,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 **Concept and architecture.** Explicit workflow state makes transitions auditable and resumable; no Google publishing connector is implemented.
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Recall authorized memory; Build typed plan; Execute capabilities; Approval if required; Synthesize.
+
+**Step-by-step workflow:** Recall authorized memory, produce typed plan, execute permitted capabilities, interrupt for approval if required, then synthesize with evidence and audit.
+
+**How to adapt the current repository:** Reuse graph.py existing recall→plan→execute→approval→finish state transitions. Introduce Ads adapter actions as read-only and preserve explicit authorization.
+
+**Outputs, failure handling and validation:** Test retry bounds, resumable state, invalid plan and denied approval; no unapproved side effect.
 
 ### 04. Four-layer memory context
 
@@ -1480,6 +1504,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 
 **How to read it.** Compare separate criteria; cells are not measurements. Components: Working state; Episodic decisions; Semantic facts; Procedural constraints; Scope filtering; Evidence provenance.
 
+**Step-by-step workflow:** Use working state for current request, episodic memory for prior decisions, semantic memory for verified facts and procedural memory for policy. Filter all by tenant and purpose.
+
+**How to adapt the current repository:** Reuse existing four-layer memory manager and attach Google account/source provenance to records.
+
+**Outputs, failure handling and validation:** Test cross-account recall, outdated fact and malicious stored instruction; memory cannot grant permission.
+
 ### 05. Journey simulation design
 
 ![adobe-journey-agent: Journey simulation design](docs/graphics/google-ads/05-governance.svg)
@@ -1487,6 +1517,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 **Concept and architecture.** Simulation and policy checks prepare a proposal, not causal proof or real media activation.
 
 **How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Proposed journey; Synthetic event paths; Constraint analysis; Reviewed simulation.
+
+**Step-by-step workflow:** Compile proposed journey into synthetic touchpoint sequence, simulate branch coverage and evaluate channel/eligibility constraints, compare alternative plans.
+
+**How to adapt the current repository:** Reuse simulation and optimization capability agents, linking to synthetic simulator where separately integrated. Add Google event vocabulary and assumptions.
+
+**Outputs, failure handling and validation:** Return modeled coverage and limitations; do not claim causal conversion uplift.
 
 ### 06. Google journey metadata mapping
 
@@ -1496,6 +1532,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 
 **How to read it.** Sources are separated from mapping and analysis outputs. Components: Ads campaign metadata; GA4 event definitions; Authorized CRM metadata; Typed mapping; Journey plan; Evidence store.
 
+**Step-by-step workflow:** Read permitted Ads campaign/channel metadata and GA4 aggregate event definitions; normalize account/property IDs, timestamps and event names into a typed plan input.
+
+**How to adapt the current repository:** Implement proposed Google repository adapter beside ajo/; preserve explicit mapping tables rather than translate Adobe identifiers automatically.
+
+**Outputs, failure handling and validation:** Test incompatible event definitions and report granularity; reject missing mapping and person-level joins.
+
 ### 07. Channel policy gate
 
 ![adobe-journey-agent: Channel policy gate](docs/graphics/google-ads/07-use-case.svg)
@@ -1503,6 +1545,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 **Concept and architecture.** Deterministic checks own authorization; the LLM cannot override denial.
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Candidate action; Purpose and channel check; Frequency restriction; Risk decision; Approve or refuse.
+
+**Step-by-step workflow:** For each candidate action check authenticated identity, permitted operation, purpose/channel restrictions and risk, then allow, deny or require review.
+
+**How to adapt the current repository:** Reuse security/ deterministic authorization and Guardrails capability; add Google read-only actions and explicit policy configuration.
+
+**Outputs, failure handling and validation:** Test unapproved write intent, missing consent metadata and unsafe model output; deny by default.
 
 ### 08. Publish separation
 
@@ -1512,6 +1560,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 
 **How to read it.** Branches show independent inputs or analyses that converge for a checked result. Components: Reviewed plan; Read-only recommendation; Proposed write action; Independent approval / manual handoff.
 
+**Step-by-step workflow:** Separate read-only recommendation from proposed mutation. A future Google action must have typed payload, permission and human approval; current design ends at manual handoff.
+
+**How to adapt the current repository:** Reuse existing HITL architecture but do not invoke Publish Agent/AJO client for Google. Implement external mutation only in separately authorized integration.
+
+**Outputs, failure handling and validation:** Test changed payload, role denial and stale plan; no Google mutation call reachable.
+
 ### 09. Journey redesign example
 
 ![adobe-journey-agent: Journey redesign example](docs/graphics/google-ads/09-domain-controls.svg)
@@ -1520,6 +1574,12 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Conversion goal; Find missing event; Propose alternate path; Simulate coverage; Review evidence.
 
+**Step-by-step workflow:** For synthetic conversion goal, identify missing event dependency, propose alternative touchpoint sequence, run simulation and review evidence/constraints.
+
+**How to adapt the current repository:** Reuse analysis, design, simulation and guardrails agents; add explicit source IDs and alternative-plan comparison.
+
+**Outputs, failure handling and validation:** Return proposed redesign and unknowns; no claim that actual conversions will improve.
+
 ### 10. Planner evaluation
 
 ![adobe-journey-agent: Planner evaluation](docs/graphics/google-ads/10-domain-validation.svg)
@@ -1527,3 +1587,10 @@ Advertising journey planning and governance. Existing typed DAG planner and eigh
 **Concept and architecture.** Use typed synthetic fixtures and replay to verify planning correctness.
 
 **How to read it.** Compare separate criteria; cells are not measurements. Components: DAG validity; Missing field refusal; Memory scope; Policy checks; Approval binding; Evidence grounding.
+
+**Step-by-step workflow:** Test typed DAG validity, unresolved fields, memory scoping, policy enforcement, approval binding and evidence grounding with scripted capabilities.
+
+**How to adapt the current repository:** Extend existing tests with mock Google adapters and event definitions; verify old AJO tests remain unaffected.
+
+**Outputs, failure handling and validation:** Gate on schema, authorization and transition correctness rather than model confidence or actual Ads results.
+
